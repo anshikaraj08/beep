@@ -1,8 +1,9 @@
 # Notes
 
-Freshers were missing from the feed because "0-2 yrs" was being read as 2 years instead of 0. I changed it to use the lowest number.
-City names only matched if the capitals were the same, so "Bangalore" never became Bengaluru. The lookup ignores case now.
-Duplicates got through when the case differed or the link had a tracking tag on the end. Dedupe now compares cleaned-up company, title and city, and the link without the tag.
-The tests couldn't even start at first because pytest couldn't find the jobfeed package. An empty conftest.py fixed that.
-I added search() and a small server for GET /jobs?city=Pune&q=analyst, which returns the newest jobs first.
-I didn't use Flask or a database. For one endpoint and 325 jobs, plain Python was enough.
+The fresher feed was dropping people because ranges like "0-2 yrs" were judged on the top number (2) instead of the bottom one (0). Now it takes the lowest number.
+"Bangalore" and "PUNE" weren't being cleaned up because the city lookup cared about capital letters. It ignores case now.
+The same job showed up twice when the title was in different case or the link had "?utm_source" on the end. Dedupe now compares company, title and city without caring about case, and ignores the tracking part of the link.
+pytest couldn't import the jobfeed package to begin with, so I added an empty conftest.py.
+I added search() and a small server in backend/ for GET /jobs?city=Pune&q=analyst. It returns JSON, newest jobs first.
+I skipped Flask, a database and fuzzy matching. One endpoint over 325 jobs didn't need any of them, so it's plain Python with nothing to install.
+Live: https://<your-app>.onrender.com/jobs?city=Pune&q=analyst
