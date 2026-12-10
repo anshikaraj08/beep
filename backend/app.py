@@ -16,7 +16,14 @@ JOBS = load(Path(__file__).resolve().parent.parent / "data" / "jobs.json")
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlparse(self.path)
-        if url.path.rstrip("/") != "/jobs":
+        path = url.path.rstrip("/")
+        if path == "":
+            return self._send(200, {
+                "endpoint": "GET /jobs",
+                "params": {"city": "filter by city, e.g. Pune", "q": "text in the job title, e.g. analyst"},
+                "example": "/jobs?city=Pune&q=analyst",
+            })
+        if path != "/jobs":
             return self._send(404, {"error": "not found", "try": "/jobs?city=Pune&q=analyst"})
         params = parse_qs(url.query)
         self._send(200, search(
